@@ -13,14 +13,18 @@ public class Main {
             dataSource.setUsername(System.getenv("DB_USERNAME"));
             dataSource.setPassword(System.getenv("DB_PASSWORD"));
 
-            String sql = "SELECT ProductName FROM Products";
+            String sql = "SELECT ProductID, ProductName, UnitPrice, UnitsInStock FROM Products";
 
             try (Connection connection = dataSource.getConnection();
                  PreparedStatement statement = connection.prepareStatement(sql);
                  ResultSet results = statement.executeQuery()) {
 
                 while (results.next()) {
-                    System.out.println(results.getString("ProductName"));
+                    System.out.printf("Product ID: %d%n", results.getInt("ProductID"));
+                    System.out.printf("Name:       %s%n", results.getString("ProductName"));
+                    System.out.printf("Price:      %.2f%n", results.getBigDecimal("UnitPrice"));
+                    System.out.printf("Stock:      %d%n", results.getInt("UnitsInStock"));
+                    System.out.println("------------------");
                 }
             }
         } catch (SQLException e) {
